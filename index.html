@@ -7,7 +7,6 @@
     <style>
         :root {
             --bg-color: #0f172a;
-            /* Lighter, translucent frosted glass tile color matching StayFi */
             --card-bg: rgba(255, 255, 255, 0.09);
             --card-border: rgba(255, 255, 255, 0.18);
             --text-color: #ffffff;
@@ -30,7 +29,7 @@
             align-items: center;
             justify-content: flex-start;
             padding: 3rem 1.5rem;
-            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95)), url('https://guest.stayfi.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCUDBkVUFrPSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--2cbdf0a8d66faad9395dedfe0f8d0a6fb34c8735/image');
+            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95)), url('bgImage1.jpeg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -58,6 +57,10 @@
             overflow: hidden;
             border: 2px solid var(--accent-color);
             box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .logo-container img {
             width: 100%;
@@ -154,7 +157,7 @@
         <div class="header">
             <!-- Profile Logo -->
             <div class="logo-container">
-                <img src="https://guest.stayfi.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCUDhLVUFrPSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--51844262975ffba8ba4e0b8b911ca4950a872352/logo" alt="Diamond Cove Logo">
+                <img src="logo.png" alt="Diamond Cove Logo" onerror="this.style.display='none'">
             </div>
             <h1>Diamond Cove - Lakefront Property Guest Hub</h1>
             <p class="address">Lake Lanier | Flowery Branch, GA</p>
@@ -164,7 +167,7 @@
         <div class="links-grid">
             <!-- Guidebook -->
             <a href="https://docs.google.com/document/d/1I1x2VYYACWJI-g7SK2gbRBjiqYraGxacKotgCRxTHW8/edit?tab=t.0" target="_blank" class="link-card">
-                <div class="link-title">House Manual / Guidebook<span>→</span></div>
+                <div class="link-title">House Manual/Guidebook<span>→</span></div>
                 <div class="link-desc">Everything you need to know about the house</div>
             </a>
 
