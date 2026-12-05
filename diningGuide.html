@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Cove - Dining & Local Guide</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.09);
+            --card-border: rgba(255, 255, 255, 0.18);
+            --text-color: #ffffff;
+            --text-muted: #cbd5e1;
+            --accent-color: #38bdf8;
+            --hover-bg: rgba(255, 255, 255, 0.15);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.25rem 4rem;
+            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.96)), url('bgImage1.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            line-height: 1.55;
+        }
+        .container {
+            width: 100%;
+            max-width: 860px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .top-nav {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            background: var(--hover-bg);
+            border-color: var(--accent-color);
+        }
+        .header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .logo-container {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+        }
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .intro-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .category-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1rem;
+        }
+        .place-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .place-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        .place-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        .place-meta {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+        .place-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+        .place-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+        .place-link:hover {
+            text-decoration: underline;
+        }
+        .footer-nav {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-nav">
+            <a href="index.html" class="back-btn">← Back to Guest Hub</a>
+        </div>
+
+        <div class="header">
+            <div class="logo-container">
+                <img src="logo1.jpg" alt="Diamond Cove Logo">
+            </div>
+            <h1>Diamond Cove Dining &amp; Local Guide</h1>
+            <p class="subtitle">Lake Lanier | Flowery Branch, GA</p>
+        </div>
+
+        <div class="intro-box">
+            Welcome to Flowery Branch and the shores of Lake Lanier! Here is our curated guide featuring our favorite local restaurants, marinas, wineries, and lake adventures.
+        </div>
+
+        <!-- Parks & Outdoor Recreation -->
+        <h2 class="category-title">🌳 Parks &amp; Outdoor Recreation</h2>
+        <div class="places-grid">
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Alberta Banks Park 🏓</div>
+                        <div class="place-meta">2.2 miles | 4 min drive</div>
+                    </div>
+                    <p class="place-desc">Located just up Jim Crow Road, this 23-acre park is home to the Bobby Bailey Tennis Center featuring 12 lighted tennis courts and 9 lighted pickleball courts.</p>
+                </div>
+                <a href="https://www.hallcounty.org/Facilities/Facility/Details/Alberta-Banks-Park-1" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+        </div>
+
+        <!-- Local Dining Favorites -->
+        <h2 class="category-title">Local Dining Favorites</h2>
+        <div class="places-grid">
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Branch House Tavern</div>
+                        <div class="place-meta">2.2 miles | 5 min drive</div>
+                    </div>
+                    <p class="place-desc">Your closest spot for comfort food, wings, craft beers, live music, and slow-smoked brisket in a welcoming neighborhood tavern setting.</p>
+                </div>
+                <a href="https://branchhousetavern.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Pig Tales on Lake Lanier</div>
+                        <div class="place-meta">5.2 miles | 11 min drive / Boat Accessible</div>
+                    </div>
+                    <p class="place-desc">The ultimate dock-and-dine spot right at Safe Harbor Aqualand Marina with BBQ, burgers, and a casual outdoor patio by the water.</p>
+                </div>
+                <a href="https://www.pigtaleslakelanier.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Pelican Pete's Tiki Bar &amp; Grill</div>
+                        <div class="place-meta">14 miles | 24 min drive / Boat Accessible</div>
+                    </div>
+                    <p class="place-desc">A vibrant, floating tiki bar located at Port Royale Marina featuring live music on weekends and a high-energy vacation atmosphere.</p>
+                </div>
+                <a href="https://www.pelicanpetes.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Caroline's on Main</div>
+                        <div class="place-meta">3.4 miles | 8 min drive</div>
+                    </div>
+                    <p class="place-desc">The perfect spot for an elevated, charming brunch or lunch in historic downtown Flowery Branch.</p>
+                </div>
+                <a href="https://www.carolinesonmain.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Antebellum Restaurant</div>
+                        <div class="place-meta">3.3 miles | 8 min drive</div>
+                    </div>
+                    <p class="place-desc">An award-winning fine dining destination located in a historic 1890s home, offering a modern approach to Southern cuisine.</p>
+                </div>
+                <a href="https://www.antebellumrestaurant.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Peyton’s Pie Company</div>
+                        <div class="place-meta">3.3 miles | 8 min drive</div>
+                    </div>
+                    <p class="place-desc">Located in the heart of downtown Flowery Branch, serving up artisan sourdough pizzas and fresh bakes.</p>
+                </div>
+                <a href="https://www.peytonspiecompany.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Whistlestop BBQ</div>
+                        <div class="place-meta">3.3 miles | 8 min drive</div>
+                    </div>
+                    <p class="place-desc">A local favorite in downtown Flowery Branch for authentic, pit-cooked Southern BBQ served in a cozy, relaxed setting.</p>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Whole Being Cafe</div>
+                        <div class="place-meta">3.3 miles | 8 min drive</div>
+                    </div>
+                    <p class="place-desc">A cozy, independent coffee house in historic downtown Flowery Branch offering organic coffee and gluten-free treats.</p>
+                </div>
+                <a href="https://www.wholebeingcafe.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+        </div>
+
+        <!-- Vineyards & Wineries -->
+        <h2 class="category-title">🍇 Vineyards &amp; Wineries</h2>
+        <div class="places-grid">
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Flowery Branch Winery</div>
+                        <div class="place-meta">2 miles | 5 min drive</div>
+                    </div>
+                    <p class="place-desc">A boutique local winery right around the corner featuring wine tastings and live music.</p>
+                </div>
+                <a href="https://www.fbwinery.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Cloudland Vineyards &amp; Winery</div>
+                        <div class="place-meta">8.5 miles | 15 min drive</div>
+                    </div>
+                    <p class="place-desc">Estate-grown wines paired with wonderful mountain-like vistas.</p>
+                </div>
+                <a href="https://cloudlandwines.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Chateau Elan Winery &amp; Resort</div>
+                        <div class="place-meta">15 miles | 25 min drive</div>
+                    </div>
+                    <p class="place-desc">A premier French-style chateau featuring golf courses, multiple dining options, and award-winning wine tastings.</p>
+                </div>
+                <a href="https://chateauelan.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+        </div>
+
+        <!-- Boating, Marinas & Lake Access -->
+        <h2 class="category-title">Boating, Marinas &amp; Lake Access</h2>
+        <div class="places-grid">
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Old Federal Day Use Park</div>
+                        <div class="place-meta">0.4 miles | 4-min walk down Jim Crow Rd</div>
+                    </div>
+                    <p class="place-desc">Your closest access point! Multi-lane boat ramp, courtesy dock, sandy swimming beach, picnic areas, and volleyball courts. <em>(Seasonal late March – late September; USACE fees apply.)</em></p>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Safe Harbor Aqualand Marina</div>
+                        <div class="place-meta">6800 Lights Ferry Rd | (770) 967-6811</div>
+                    </div>
+                    <p class="place-desc">Closest full-service marina for non-ethanol fuel docks, boat rentals, Ship’s Store, and Pig Tales restaurant.</p>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Sunrise Cove Marina</div>
+                        <div class="place-meta">5725 Flat Creek Rd | (770) 536-8599</div>
+                    </div>
+                    <p class="place-desc">A peaceful, deep-water cove marina featuring a fuel dock, ship’s store, and marine maintenance facilities.</p>
+                </div>
+                <a href="https://sunrisecovemarina.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Port Royale Marina / Paradise Boat Rentals</div>
+                        <div class="place-meta">8800 Port Royale Dr | (770) 887-5715</div>
+                    </div>
+                    <p class="place-desc">Major northern-lake hub home to Pelican Pete's floating restaurant, extensive boat rentals, and a full ship's store.</p>
+                </div>
+                <a href="https://www.bestinboating.com/boat-rentals/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Hideaway Bay Marina</div>
+                        <div class="place-meta">6330 Mitchell St | (770) 967-5500</div>
+                    </div>
+                    <p class="place-desc">Family-friendly marina located right next to Fish Tales Lakeside Grille.</p>
+                </div>
+                <a href="https://www.hideawaybaymarina.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Burton Outdoor Adventures (eFoil Lessons)</div>
+                        <div class="place-meta">Call: 678-828-8119</div>
+                    </div>
+                    <p class="place-desc">Private and group electric hydrofoil (eFoil) lessons right here on Lake Lanier!</p>
+                </div>
+                <a href="https://kayaklanier.com/choose-your-location/flowery-branch/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Lake Lanier Jetski &amp; Watersports</div>
+                        <div class="place-meta">Local Watercraft Rentals</div>
+                    </div>
+                    <p class="place-desc">Premium jet ski and watercraft rentals. Check if they will deliver to Old Federal Day Use Park for convenience.</p>
+                </div>
+                <a href="https://lanierjetski.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+        </div>
+
+        <!-- Shopping, Entertainment & Local Attractions -->
+        <h2 class="category-title">🛍️ Shopping, Entertainment &amp; Local Attractions</h2>
+        <div class="places-grid">
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Mall of Georgia</div>
+                        <div class="place-meta">12 miles | 20 min drive</div>
+                    </div>
+                    <p class="place-desc">The largest mall in Georgia, featuring over 200 stores, an outdoor village, IMAX cinema, and extensive dining.</p>
+                </div>
+                <a href="https://www.simon.com/mall/mall-of-georgia" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Queen of Hearts Antiques &amp; Interiors</div>
+                        <div class="place-meta">11 miles | 18 min drive</div>
+                    </div>
+                    <p class="place-desc">Massive indoor antique mall filled with vintage finds, collectibles, local artisan items, and home decor.</p>
+                </div>
+                <a href="https://www.queenofheartsantiques-interiors.com/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Sample Pleasures Art &amp; Antiques</div>
+                        <div class="place-meta">3.4 miles | 8 min drive</div>
+                    </div>
+                    <p class="place-desc">A charming local gem in historic downtown Flowery Branch featuring curated antiques, local art, and nostalgia.</p>
+                </div>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Topgolf Buford</div>
+                        <div class="place-meta">12 miles | 20 min drive</div>
+                    </div>
+                    <p class="place-desc">High-tech golf entertainment venue featuring climate-controlled hitting bays, a full sports bar, and restaurant.</p>
+                </div>
+                <a href="https://topgolf.com/us/buford/" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Andretti Indoor Karting &amp; Games</div>
+                        <div class="place-meta">12 miles | 20 min drive</div>
+                    </div>
+                    <p class="place-desc">High-speed indoor electric karting, multi-level track, arcade games, laser tag, and bowling right near Mall of Georgia.</p>
+                </div>
+                <a href="https://andrettikarting.com/buford" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+
+            <div class="place-card">
+                <div>
+                    <div class="place-header">
+                        <div class="place-name">Margaritaville at Lanier Islands</div>
+                        <div class="place-meta">12 miles | 20 min drive</div>
+                    </div>
+                    <p class="place-desc">The lake's premier entertainment destination featuring a water park, white sand beaches, LandShark Bar &amp; Grill, and seasonal winter events.</p>
+                </div>
+                <a href="https://www.margaritavilleresorts.com/margaritaville-at-lanier-islands" target="_blank" class="place-link">Visit Website →</a>
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <a href="index.html" class="back-btn">← Back to Diamond Cove Guest Hub</a>
+        </div>
+    </div>
+</body>
+</html>

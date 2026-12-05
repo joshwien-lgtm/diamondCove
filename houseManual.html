@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Cove - House Manual</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.09);
+            --card-border: rgba(255, 255, 255, 0.18);
+            --text-color: #ffffff;
+            --text-muted: #cbd5e1;
+            --accent-color: #38bdf8;
+            --hover-bg: rgba(255, 255, 255, 0.15);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.25rem 4rem;
+            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.96)), url('bgImage1.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            line-height: 1.55;
+        }
+        .container {
+            width: 100%;
+            max-width: 820px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .top-nav {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            background: var(--hover-bg);
+            border-color: var(--accent-color);
+        }
+        .header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.5rem;
+        }
+        .logo-container {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+        }
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .welcome-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        details.section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            overflow: hidden;
+        }
+        details.section-card summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 1.2rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+        details.section-card summary::-webkit-details-marker {
+            display: none;
+        }
+        details.section-card summary::after {
+            content: "+";
+            color: var(--accent-color);
+            font-size: 1.35rem;
+            font-weight: 400;
+        }
+        details.section-card[open] summary::after {
+            content: "−";
+        }
+        details.section-card[open] summary {
+            border-bottom: 1px solid var(--card-border);
+        }
+        .section-body {
+            padding: 1.25rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .section-body h3 {
+            color: var(--text-color);
+            font-size: 1rem;
+            margin-top: 0.35rem;
+        }
+        .section-body ul, .section-body ol {
+            padding-left: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .section-body strong {
+            color: var(--text-color);
+        }
+        .room-key {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+            color: var(--text-color);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.65rem 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            vertical-align: top;
+        }
+        th {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        td:first-child {
+            color: var(--text-color);
+            font-weight: 500;
+            width: 48%;
+        }
+        .footer-nav {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-nav">
+            <a href="index.html" class="back-btn">← Back to Guest Hub</a>
+        </div>
+
+        <div class="header">
+            <div class="logo-container">
+                <img src="logo1.jpg" alt="Diamond Cove Logo">
+            </div>
+            <h1>Diamond Cove House Manual</h1>
+            <p class="subtitle">Lake Lanier | Flowery Branch, GA</p>
+        </div>
+
+        <div class="welcome-box">
+            Welcome to our lakefront retreat! Whether you're here to boat, explore, or relax, we're glad you're here. — <strong>Josh &amp; Nicole</strong>
+        </div>
+
+        <!-- Essential House Rules -->
+        <details class="section-card" open>
+            <summary>Essential House Rules &amp; Policies</summary>
+            <div class="section-body">
+                <ol>
+                    <li><strong>Quiet Hours &amp; Parties:</strong> No loud parties; please be respectful of neighbors. No smoking inside the house.</li>
+                    <li><strong>Pet Policy:</strong> Maximum of 2 well-behaved, house-trained dogs under 40 lbs with pre-approval and paid fee. Pets must be current on flea/tick treatment, use the bottom patio hose/towels for muddy paws, and are <strong>strictly prohibited</strong> from all furniture and bedding. Please pick up and bag all outdoor pet waste.</li>
+                    <li><strong>Hot Tub Safety:</strong> Shower before entering. No glass, pets, or smoking in/near the hot tub. Children must be supervised at all times. Keep the cover on when not in use (use the side arm to lift/fold).</li>
+                    <li><strong>Septic &amp; Plumbing Care:</strong> Our home operates on an eco-sensitive septic system:
+                        <ul>
+                            <li><strong>Flush ONLY toilet tissue.</strong> Absolutely no wipes (even "flushable" ones), feminine products, paper towels, or cotton products.</li>
+                            <li><strong>Kitchen Sink:</strong> Do not pour grease, cooking oil, or food scraps down the drain. Wipe greasy pans with a paper towel before washing.</li>
+                            <li><strong>Pace Water Usage:</strong> Run laundry on "Quick Wash" and avoid running multiple laundry loads and long showers simultaneously.</li>
+                            <li><strong>Complete Shutoff:</strong> Ensure all faucets are fully closed after use. <em>(Master Shower Note: Push the left-hand valve all the way to the middle click position to ensure it shuts off completely.)</em></li>
+                        </ul>
+                    </li>
+                    <li><strong>Shoes &amp; Parking:</strong> Please remove shoes upon entering. Park on the driveway only (never on the grass).</li>
+                    <li><strong>Restricted Areas:</strong> The garage and interior closets with handle locks are reserved for owner supplies and are inaccessible to guests.</li>
+                </ol>
+            </div>
+        </details>
+
+        <!-- Arrival & Quick Starts -->
+        <details class="section-card">
+            <summary>Arrival, Wi-Fi &amp; Quick Start Guides</summary>
+            <div class="section-body">
+                <h3>Smart Access &amp; Wi-Fi</h3>
+                <ul>
+                    <li><strong>Smart Lock:</strong> Enter your unique 4-digit code (sent separately) on the Yale keypad, press the checkmark button, and pull the door toward you when leaving to engage the lock.</li>
+                    <li><strong>Wi-Fi:</strong> Network &amp; Password sent separately in your check-in message.</li>
+                </ul>
+                <h3>Key Amenity Quick Starts</h3>
+                <ul>
+                    <li><strong>EV Charging:</strong> Tesla Mobile Connector (240V) is stored in the laundry room cabinet above the sink. Plug into the carport outdoor box. Non-Tesla drivers: use the standard J1772 adapter to connect.</li>
+                    <li><strong>Insignia Record Player (Basement):</strong> Turn on the Pioneer receiver (Input set to <strong>BD</strong>). Turn record player dial to <strong>ON</strong> (33 rpm) and use the cueing lever to place the needle.</li>
+                    <li><strong>Legends Ultimate Arcade (Basement):</strong> Power switch is top-right. Use Player 1 joystick to select games under "Games", press <strong>"A"</strong> to start, and press the center <strong>Home/AtGames</strong> button to quit.</li>
+                    <li><strong>Marshall Bluetooth Speaker (Upstairs):</strong> Flip the brass lever down, hold the Source button until the Bluetooth light blinks, and select <strong>STANMORE III</strong> on your device.</li>
+                    <li><strong>TV &amp; Entertainment:</strong> Roku Guest Mode is active on all TVs. For the basement TV, use the Hisense remote for power/input and the Roku remote for streaming navigation.</li>
+                    <li><strong>Patio String Lights:</strong> Remote located right next to the basement double French doors.</li>
+                    <li><strong>Outdoor Grill:</strong> Propane gas grill and charcoal grill provided on deck; please scrub grates after use and keep covered when cool. (Charcoal chimney starter is in the cabinet above the refrigerator).</li>
+                </ul>
+            </div>
+        </details>
+
+        <!-- Quick Find Directory -->
+        <details class="section-card">
+            <summary>📍 Quick Find Directory ("Where Is It?")</summary>
+            <div class="section-body">
+                <div class="room-key">
+                    <strong>Room Key:</strong> BR1 = Master Bedroom | BR2 = Upstairs Bedroom | BR3 = Basement 2-Queen Room | BR4 = Basement King Room | LR1 = Upstairs Living Room | LR2 = Downstairs Living Room
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item / Amenity</th>
+                            <th>Location</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Extra Blankets, Sheets &amp; Pillows (Pullout Sofa)</td><td>BR3 Closet</td></tr>
+                        <tr><td>Pack 'n Play Crib &amp; Kids Toys</td><td>BR3 Closet</td></tr>
+                        <tr><td>Beach Wagon</td><td>BR4 Closet</td></tr>
+                        <tr><td>Board Games &amp; Cards</td><td>LR2 Rustic Cabinet with Barn Doors</td></tr>
+                        <tr><td>Computer Monitors</td><td>BR2 &amp; BR3</td></tr>
+                        <tr><td>Life Jackets</td><td>Lower Patio Hooks &amp; Dock Storage Box</td></tr>
+                        <tr><td>Kayaks, Paddles &amp; Stand Up Paddleboard</td><td>Dock (Kayaks) &amp; Lower Patio Kayak Stand (Paddles/SUP)</td></tr>
+                        <tr><td>Sporting Equipment (Ping Pong, Cornhole, Volleyball)</td><td>Lower Patio Exterior Storage Box</td></tr>
+                        <tr><td>EV Charger Adapter &amp; Tesla Cable</td><td>Laundry Room Cabinet Above Sink</td></tr>
+                        <tr><td>Iron &amp; Ironing Board</td><td>Laundry Room</td></tr>
+                        <tr><td>Charcoal Chimney</td><td>Cabinet Above Refrigerator</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </details>
+
+        <!-- Trash & Checkout -->
+        <details class="section-card">
+            <summary>Trash &amp; Checkout Checklist (11:00 AM)</summary>
+            <div class="section-body">
+                <h3>Trash Request (Optional)</h3>
+                <ul>
+                    <li><strong>Trash Pickup:</strong> Thursday mornings. If staying through Thursday, please wheel the bins to the street Wednesday evening/Thursday morning and return them to the carport afterward.</li>
+                </ul>
+                <h3>Checkout Checklist (11:00 AM)</h3>
+                <ol>
+                    <li><strong>Climate:</strong> Set the thermostat to <strong>75°F (Summer)</strong> or <strong>65°F (Winter)</strong>.</li>
+                    <li><strong>Hot Tub:</strong> Reset the hot tub temperature back to <strong>100°F</strong>.</li>
+                    <li><strong>Security:</strong> Ensure all doors and windows are securely locked. Safe travels!</li>
+                </ol>
+            </div>
+        </details>
+
+        <!-- Emergency & Essential Services -->
+        <details class="section-card">
+            <summary>Emergency &amp; Essential Services</summary>
+            <div class="section-body">
+                <ul>
+                    <li><strong>In Case of Emergency:</strong> Call <strong>911</strong></li>
+                    <li><strong>Non-Emergency Police:</strong> Flowery Branch Police: 770-967-6336 | Hall County Dispatch: 770-536-8812</li>
+                    <li><strong>Hospital (ER):</strong> Northeast Georgia Medical Center — 743 Spring St NE, Gainesville, GA (~11 miles | 770-219-9000)</li>
+                    <li><strong>Urgent Care:</strong> Northside Urgent Care – Braselton — 7386 Friendship Springs Blvd (~8 miles)</li>
+                    <li><strong>Poison Control:</strong> 1-800-222-1222</li>
+                    <li><strong>Fire Extinguishers:</strong> Kitchen under sink &amp; Basement kitchen under sink.</li>
+                    <li><strong>First Aid Kit:</strong> Laundry room cabinet above sink (Band-Aids in kitchen drawer opposite fridge).</li>
+                    <li><strong>Flashlights:</strong> Laundry room cabinets &amp; kitchen drawer.</li>
+                    <li><strong>Grocery &amp; Pharmacy Essentials:</strong>
+                        <ul>
+                            <li>Publix Super Market at Orchard 14 — 5963 Spout Springs Rd (~4 miles | 770-967-0800)</li>
+                            <li>Kroger / Target / Walmart Supercenter — Spout Springs Rd / Buford (~5–7 miles)</li>
+                            <li>CVS Pharmacy — 7395 Spout Springs Rd (~5 miles | 770-967-3023)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </details>
+
+        <!-- Nearby Boat Ramps -->
+        <details class="section-card">
+            <summary>Nearby Boat Ramps</summary>
+            <div class="section-body">
+                <ul>
+                    <li><strong>Closest Boat Ramp (Seasonal):</strong> <strong>Old Federal Day Use Park</strong> <em>(0.4 miles / 4-min walk down Jim Crow Rd)</em> — Multi-lane boat ramp, courtesy dock, and sandy swimming beach. <em>(Open late March – late September; daily USACE launch fee applies.)</em></li>
+                    <li><strong>Year-Round Boat Ramp (Off-Season):</strong> <strong>Burton Mill Park</strong> <em>(~12 min drive | 6555 Yacht Club Rd)</em> — 24/7 year-round boat ramp access, courtesy dock, and paved walking paths <em>(USACE fee applies)</em>.</li>
+                </ul>
+            </div>
+        </details>
+
+        <div class="footer-nav">
+            <a href="index.html" class="back-btn">← Back to Diamond Cove Guest Hub</a>
+        </div>
+    </div>
+</body>
+</html>
